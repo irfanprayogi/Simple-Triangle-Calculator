@@ -1,0 +1,249 @@
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/assets/js/script.js"></script>
+    <title>Website Simple Triangle Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            color: #4e73df;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            max-width: 800px;
+            margin: auto;
+            font-size: 16px;
+            color: #666;
+        }
+
+        main {
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .luas-segitiga,
+        .keliling-segitiga {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1cc88a;
+            margin-bottom: 20px;
+        }
+
+        img {
+            display: block;
+            margin: 15px auto;
+            max-width: 100%;
+        }
+
+        form section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        form input[type="button"] {
+            margin: 8px 5px;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 200px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        input[type="number"]:focus {
+            border-color: #4e73df;
+            outline: none;
+            box-shadow: 0 0 5px rgba(78,115,223,0.5);
+        }
+
+        input[type="button"] {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4e73df;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="button"]:hover {
+            background-color: #2e59d9;
+        }
+
+        #hasil_luas,
+        #hasil_Keliling {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74a3b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            margin-top: 40px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+            font-size: 7px;
+        }
+
+        @media (max-width: 600px) {
+            input[type="number"] {
+                width: 100%;
+            }
+
+            form section {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>
+            Simple Triangle Calculator
+        </h1>
+        <p class="description">Simple Triangle Calculator adalah website untuk perhitungan geometri segitiga. Dengan memasukkan nilai-nilai seperti alas, tinggi, dan sisi-sisi segitiga, pengguna dapat menghitung luas dan keliling dengan cepat dan akurat.</p>
+    </header>
+
+    <main>
+        
+        <section class="luas-segitiga">
+            <h2 class="judul-luassegitiga"">
+                Luas Segitiga
+            </h2>
+            <img src="assets/gambar/luas_segitiga.jpg" alt="luas_segitiga">
+            <p1>
+                Rumus Luas Segitiga Yaitu :
+            </p1>
+            <img src="assets/gambar/rumus_luas_segitiga.png" alt="rumus_luas_segitiga" id="gambar-rumus">
+            <p2>
+                Dimana :<br/>
+                L = Luas<br/>
+                A = Panjang Alas<br/>
+                t = Tinggi<br/>
+            </p2>
+            <div class="hitung">
+                <h2 id="hasil-LuasSegitiga">
+                    Hitung Luas Segitiga
+                </h2>
+                <form>
+                    <section>
+                        <div class="alas">
+                            <input type="number" id="alas" placeholder="Masukan Nilai A">
+                        </div>
+                        <div class="tinggi">
+                            <input type="number" id="tinggi" placeholder="Masukan Nilai t">
+                        </div>
+                    </section>
+                    <input type="button" onclick="luas()" value="Hitung" id="ButtonHitung" />
+                    <input type="button" onclick="ResetLuas()" value="Reset" id="ButtonReset">
+                </form>
+                <div id="hasil_luas">
+                    <p>Hasil Luas: <span id="luas"></span></p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="keliling-segitiga">
+            <h2 class="judul-kelilingsegitiga">
+                Keliling Segitiga
+            </h2>
+            <img src="assets/gambar/keliling_segitiga.png" alt="keliling_segitiga">
+            <p1>
+                Rumus Keliling Segitiga Yaitu :
+            </p1>
+            <img src="assets/gambar/rumus_keliling_segita.png" alt="rumus_keliling_segitiga" id="gambar-rumus">
+            <p2>
+                Dimana :<br/>
+                K = Keliling<br/>
+                A = Sisi A<br/>
+                B = Sisi B<br/>
+                C = Sisi C<br/>
+            </p2>
+            <div class="hitung">
+                <h2 id="hasil-kelilingsegitiga">
+                    Hitung Keliling Segitiga
+                </h2>
+                <form>
+                    <section>
+                        <div class="A">
+                            <input type="number" id="A" placeholder="Masukan Nilai A">
+                        </div>
+                        <div class="B">
+                            <input type="number" id="B" placeholder="Masukan Nilai B">
+                        </div>
+                        <div class="C">
+                            <input type="number" id="C" placeholder="Masukan Nilai C">
+                        </div>
+                    </section>
+                    <input type="button" onclick="keliling()" value="Hitung" id="ButtonHitung">
+                    <input type="button" onclick="ResetKeliling()" value="Reset" id="ButtonReset">
+                </form>
+                <div id="hasil_Keliling">
+                    <p>Hasil Keliling: <span id="keliling"></span></p>
+                </div>
+            </div>
+        </section> 
+
+    </main>
+    <footer class="footer">
+        <h1>
+            @2024 | Created by Irfan Prayogi
+        </h1>
+    </footer>
+</body>
+
+</html>
